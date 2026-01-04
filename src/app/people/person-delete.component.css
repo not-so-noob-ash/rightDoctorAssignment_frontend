@@ -1,0 +1,16 @@
+.card {
+  border: 1px solid #ddd;
+  padding: 12px;
+  margin: 8px 0;
+}
+
+.actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.error {
+  color: #b00020;
+  margin: 8px 0;
+}

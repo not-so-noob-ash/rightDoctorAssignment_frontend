@@ -1,0 +1,18 @@
+<h2>Delete Person</h2>
+
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<div *ngIf="!loading && person">
+  <p>Are you sure you want to delete this person?</p>
+
+  <div class="card">
+    <div><strong>_id:</strong> {{ person._id }}</div>
+    <div><strong>Summary:</strong> {{ displaySummary(person) }}</div>
+  </div>
+
+  <div class="actions">
+    <button type="button" (click)="confirmDelete()" [disabled]="deleting">Yes, delete</button>
+    <button type="button" (click)="cancel()" [disabled]="deleting">Cancel</button>
+  </div>
+</div>

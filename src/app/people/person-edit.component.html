@@ -1,0 +1,23 @@
+<h2>Edit Person</h2>
+
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<div *ngIf="!loading && person">
+  <div class="row">
+    <div class="label">_id</div>
+    <div>{{ person._id }}</div>
+  </div>
+
+  <form (ngSubmit)="save()">
+    <div *ngFor="let key of editableKeys" class="row">
+      <label class="label" [attr.for]="key">{{ key }}</label>
+      <input class="input" [id]="key" [name]="key" [(ngModel)]="formModel[key]" />
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="saving">Save</button>
+      <button type="button" (click)="cancel()" [disabled]="saving">Cancel</button>
+    </div>
+  </form>
+</div>

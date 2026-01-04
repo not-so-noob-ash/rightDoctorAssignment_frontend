@@ -1,0 +1,31 @@
+<h2>People</h2>
+
+<p>
+  <a [routerLink]="['/people/new']">Add Person</a>
+</p>
+
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<table *ngIf="!loading" class="table">
+  <thead>
+    <tr>
+      <th>_id</th>
+      <th>Summary</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let person of people">
+      <td>{{ person._id }}</td>
+      <td>{{ displaySummary(person) }}</td>
+      <td>
+        <a [routerLink]="['/people', person._id, 'edit']">Edit</a>
+        |
+        <a [routerLink]="['/people', person._id, 'delete']">Delete</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<button type="button" (click)="load()">Refresh</button>

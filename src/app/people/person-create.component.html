@@ -1,0 +1,37 @@
+<h2>Add Person</h2>
+
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<form (ngSubmit)="save()">
+  
+  <div class="row">
+    <label class="label" for="name">Name</label>
+    <input class="input" id="name" name="name" [(ngModel)]="person.name" required />
+  </div>
+
+  <div class="row">
+    <label class="label" for="age">Age</label>
+    <input type="number" class="input" id="age" name="age" [(ngModel)]="person.age" required />
+  </div>
+
+  <div class="row">
+    <label class="label" for="gender">Gender</label>
+    <select class="input" id="gender" name="gender" [(ngModel)]="person.gender" required>
+      <option value="">Select Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label class="label" for="mobile">Mobile Number</label>
+    <input class="input" id="mobile" name="mobile" [(ngModel)]="person.mobile" required />
+  </div>
+
+  <div class="actions">
+    <button type="submit" [disabled]="saving">Create</button>
+    <button type="button" (click)="cancel()" [disabled]="saving">Cancel</button>
+  </div>
+  
+</form>

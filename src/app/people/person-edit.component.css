@@ -1,0 +1,27 @@
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.label {
+  width: 120px;
+  font-weight: 600;
+}
+
+.input {
+  flex: 1;
+  padding: 6px 8px;
+}
+
+.actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.error {
+  color: #b00020;
+  margin: 8px 0;
+}
